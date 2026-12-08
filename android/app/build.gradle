@@ -1,0 +1,22 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'eu.guardianes.app'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'eu.guardianes.app'
+        minSdk 24
+        targetSdk 34
+        versionCode Integer.parseInt(System.getenv('APP_VERSION_CODE') ?: '1')
+        versionName '1.' + (System.getenv('APP_VERSION_CODE') ?: '1')
+    }
+    signingConfigs {
+        release {
+            storeFile file(System.getenv('KEYSTORE_FILE') ?: 'release.jks')
+            storePassword System.getenv('KEYSTORE_PASSWORD') ?: 'guardianes'
+            keyAlias 'guardianes'
+            keyPassword System.getenv('KEYSTORE_PASSWORD') ?: 'guardianes'
+        }
+    }
+    buildTypes { release { minifyEnabled false; signingConfig signingConfigs.release } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}

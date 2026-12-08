@@ -1,0 +1,50 @@
+name: App Android (APK)
+
+on:
+  push:
+    branches: [main]
+    paths: ['android/**', '.github/workflows/android.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.10.2'
+      - name: Copia del juego para jugar sin internet
+        run: |
+          mkdir -p android/app/src/main/assets/www
+          cp -r index.html manifest.webmanifest icons android/app/src/main/assets/www/
+      - name: Llave de firma
+        run: keytool -genkeypair -keystore "$RUNNER_TEMP/release.jks" -storepass "$KP" -keypass "$KP" -alias guardianes -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Guardianes de Europa"
+        env:
+          KP: ${{ github.run_id }}
+      - name: Construir APK
+        working-directory: android
+        run: gradle assembleRelease --no-daemon
+        env:
+          APP_VERSION_CODE: ${{ github.run_number }}
+          KEYSTORE_FILE: ${{ runner.temp }}/release.jks
+          KEYSTORE_PASSWORD: ${{ github.run_id }}
+      - run: cp android/app/build/outputs/apk/release/app-release.apk guardianes-de-europa.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: guardianes-de-europa-apk
+          path: guardianes-de-europa.apk
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: app-v${{ github.run_number }}
+          name: Guardianes de Europa (Android) v${{ github.run_number }}
+          body: Descarga `guardianes-de-europa.apk` desde el móvil e instálala. El juego se actualiza solo desde la web.
+          files: guardianes-de-europa.apk
+          make_latest: true
