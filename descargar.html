@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Descargar Guardianes de Europa</title>
+<meta name="theme-color" content="#0a2a66">
+<link rel="icon" href="icons/icon-192.png">
+<style>
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% -10%,#1d4fa8 0,#0a2a66 45%,#061a44 100%);color:#f2f6ff;font:17px/1.5 system-ui,sans-serif;text-align:center;padding:24px;box-sizing:border-box}
+main{max-width:420px;display:flex;flex-direction:column;gap:14px;align-items:center}
+img{width:120px;height:120px;border-radius:26px}
+h1{margin:0;font-size:28px;line-height:1.1}
+p{margin:0;color:#a9bde6}
+a.btn{display:block;width:100%;box-sizing:border-box;padding:16px;border-radius:14px;font-weight:800;text-decoration:none;font-size:18px}
+.main{background:#ffcc00;color:#1b1500}
+.alt{background:#123c8a;color:#f2f6ff;border:2px solid #2a4f9c}
+ol{text-align:left;color:#a9bde6;margin:0;padding-left:22px}
+</style>
+</head>
+<body>
+<main>
+  <img src="icons/icon-192.png" alt="">
+  <h1>Guardianes de Europa</h1>
+  <p>App para Android</p>
+  <a class="btn main" id="chrome" href="#">Abrir en Chrome y descargar</a>
+  <a class="btn alt" id="direct" href="#">Descargar aquí mismo</a>
+  <ol>
+    <li>Cuando termine la descarga, toca <b>Abrir</b>.</li>
+    <li>Si lo pide, permite instalar apps de esta fuente.</li>
+    <li>Toca <b>Instalar</b> (y «Instalar de todas formas» si avisa Play Protect).</li>
+  </ol>
+</main>
+<script>
+const apk='github.com/angelojedaarboledas/guardianes-de-europa/releases/latest/download/guardianes-de-europa.apk';
+document.getElementById('direct').href='https://'+apk;
+document.getElementById('chrome').href='intent://'+apk+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent('https://'+apk)+';end';
+</script>
+</body>
+</html>
